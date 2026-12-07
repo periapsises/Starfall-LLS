@@ -7,24 +7,24 @@ mesh = {}
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Pushes the vertex data onto the render stack.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1138).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1150).
 function mesh.advanceVertex() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Creates a mesh without any vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L924).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L936).
 ---@return Mesh # Mesh object
 function mesh.createEmpty() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Creates a skinned mesh without any vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L933).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L945).
 ---@return Mesh # Mesh object
 function mesh.createEmptySkinned() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Creates a mesh from an obj file. Only supports triangular meshes with normals and texture coordinates.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L896).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L908).
 ---@param obj string # The obj file data
 ---@param threaded boolean? # Optional bool, use threading object that can be used to load the mesh over time to prevent hitting quota limit
 ---@param triangulate boolean? # Whether to triangulate faces. (Consumes more CPU)
@@ -33,7 +33,7 @@ function mesh.createFromObj(obj, threaded, triangulate) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Creates a mesh from vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L854).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L866).
 ---@param vertices table # Table containing vertex data. http://wiki.facepunch.com/gmod/Structures/MeshVertex
 ---@param threaded boolean? # Optional bool, use threading object that can be used to load the mesh over time to prevent hitting quota limit. The thread will yield with number of vertices remaining to be processed. After 0 is yielded, the final expensive phase starts.
 ---@return Mesh # Mesh object
@@ -50,7 +50,7 @@ function mesh.findConvexHull(vertices, threaded) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Generates mesh data. If an Mesh object is passed, it will populate that mesh with the data. Otherwise, it will render directly to renderer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1018).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1030).
 ---@param mesh_obj Mesh? # Optional Mesh object, mesh to build. (default: nil)
 ---@param prim_type number # Int, primitive type, see MATERIAL
 ---@param prim_count number # Int, the amount of primitives
@@ -80,7 +80,7 @@ function mesh.generateUV(vertices, scale) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Returns a table of visual meshes of given model or nil if the model is invalid.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L956).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L968).
 ---@param model string # The full path to a model to get the visual meshes of.
 ---@param lod number? # The lod of the model to use. Default 0.
 ---@param bodygroupMask number? # The bodygroupMask of the model to use. Default 0.
@@ -100,19 +100,19 @@ function mesh.parseObj(obj, threaded, triangulate) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Returns how many triangles can be created.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L992).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1004).
 ---@return number # Number of triangles that can be created
 function mesh.trianglesLeft() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Returns how many triangles can be rendered.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L999).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1011).
 ---@return number # Number of triangles that can be rendered
 function mesh.trianglesLeftRender() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Writes bone data to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1130).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1142).
 ---@param index number # The slot index for the vertex, either 0 or 1.
 ---@param matrixId number # The matrix index for the vertex, in the range of 1 -> 53.
 ---@param weight number # How much influence that matrix will have on this vertex, in the range of 0 -> 1. Both weights on each vertex should sum to 1.
@@ -120,7 +120,7 @@ function mesh.writeBoneData(index, matrixId, weight) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes the vertex color by RGBA values to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1065).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1077).
 ---@param r number # Number, red value
 ---@param g number # Number, green value
 ---@param b number # Number, blue value
@@ -129,19 +129,19 @@ function mesh.writeColor(r, g, b, a) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes the vertex normal to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1075).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1087).
 ---@param normal Vector # Normal
 function mesh.writeNormal(normal) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes the vertex position to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1082).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1094).
 ---@param pos Vector # Position
 function mesh.writePosition(pos) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes a quad using 4 vertices to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1108).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1120).
 ---@param v1 Vector # Vertex1 position
 ---@param v2 Vector # Vertex2 position
 ---@param v3 Vector # Vertex3 position
@@ -151,7 +151,7 @@ function mesh.writeQuad(v1, v2, v3, v4, col) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes a quad using a position, normal and size to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1119).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1131).
 ---@param position Vector #
 ---@param normal Vector #
 ---@param w number #
@@ -161,7 +161,7 @@ function mesh.writeQuadEasy(position, normal, w, h, col) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes the vertex texture coordinates to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1089).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1101).
 ---@param stage number # Stage of the texture coordinate
 ---@param u number # U coordinate
 ---@param v number # V coordinate
@@ -169,7 +169,7 @@ function mesh.writeUV(stage, u, v) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
 --- Writes the vertex tangent user data to the vertex data.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1098).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/mesh.lua#L1110).
 ---@param x number # x
 ---@param y number # y
 ---@param z number # z

@@ -7,7 +7,7 @@ timer = {}
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Adjusts a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L163).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L168).
 ---@param name string # The timer name
 ---@param delay number # The time, in seconds, to set the timer to.
 ---@param reps number? # (Optional) The repetitions of the timer. 0 = infinite, nil = 1
@@ -17,7 +17,7 @@ function timer.adjust(name, delay, reps, func) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Creates (and starts) a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L102).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L100).
 ---@param name string # The timer name
 ---@param delay number # The time, in seconds, to set the timer to.
 ---@param reps number # The repetitions of the timer. 0 = infinite
@@ -34,7 +34,7 @@ function timer.curtime() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Checks if a timer exists.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L138).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L143).
 ---@param name string # The timer name
 ---@return boolean # if the timer exists
 function timer.exists(name) end
@@ -48,13 +48,13 @@ function timer.frametime() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Returns number of available timers.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L230).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L236).
 ---@return number # Number of available timers
 function timer.getTimersLeft() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Pauses a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L185).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L191).
 ---@param name string # The timer name
 ---@return boolean # false if the timer didn't exist or was already paused, true otherwise.
 function timer.pause(name) end
@@ -69,34 +69,34 @@ function timer.realtime() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Stops and removes the timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L125).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L130).
 ---@param name string # The timer name
 function timer.remove(name) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Returns amount of repetitions/executions left before the timer destroys itself.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L221).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L227).
 ---@param name string # The timer name
 ---@return number # The amount of executions left. Nil if timer doesn't exist
 function timer.repsleft(name) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Creates a simple timer, has no name, can't be stopped, paused, or destroyed.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L116).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L118).
 ---@param delay number # The time, in second, to set the timer to
 ---@param func function # The function to call when the timer is fired
 function timer.simple(delay, func) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Starts a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L154).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L159).
 ---@param name string # The timer name
 ---@return boolean # True if the timer exists, false if it doesn't.
 function timer.start(name) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Stops a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L146).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L151).
 ---@param name string # The timer name
 ---@return boolean # False if the timer didn't exist or was already stopped, true otherwise.
 function timer.stop(name) end
@@ -110,21 +110,21 @@ function timer.systime() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Returns amount of time left (in seconds) before the timer executes its function.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L212).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L218).
 ---@param name string # The timer name
 ---@return number # The amount of time left (in seconds). If the timer is paused, the amount will be negative. Nil if timer doesn't exist
 function timer.timeleft(name) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Runs either timer.pause or timer.unpause based on the timer's current status.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L203).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L209).
 ---@param name string # The timer name
 ---@return boolean # Status of the timer.
 function timer.toggle(name) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
 --- Unpauses a timer.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L194).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/timer.lua#L200).
 ---@param name string # The timer name
 ---@return boolean # false if the timer didn't exist or was already running, true otherwise.
 function timer.unpause(name) end

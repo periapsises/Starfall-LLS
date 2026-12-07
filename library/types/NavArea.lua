@@ -21,25 +21,25 @@ function NavArea:__tostring() end
 --- 4 = perfect sniper spot, can see either very far, or a large area, or both.
 --- 8 = exposed, spot in the open, usually on a ledge or cliff.
 --- Values over 255 will be clamped.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L749).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L760).
 ---@param pos Vector # The position of the hiding spot on the nav area
 ---@param flags number? # Bit flags describing what kind of hiding spot this is (default: 7).
 function NavArea:addHidingSpot(pos, flags) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Adds this CNavArea to the closed list, a list of areas that have been checked by A* pathfinding algorithm.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L764).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L775).
 function NavArea:addToClosedList() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Adds this CNavArea to the Open List.
 --- Requires `navarea.openlist` permission.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L769).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L780).
 function NavArea:addToOpenList() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Clears the open and closed lists for a new search.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L776).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L787).
 function NavArea:clearSearchLists() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
@@ -65,7 +65,7 @@ function NavArea:computeGroundHeightChange(other) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Connects this CNavArea to another CNavArea with a one way connection. ( From this area to the target ).
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L781).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L792).
 ---@param other NavArea # The CNavArea this area leads to.
 function NavArea:connectTo(other) end
 
@@ -78,7 +78,7 @@ function NavArea:contains(v) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Disconnects this nav area from given area or ladder. (Only disconnects one way).
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L742).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L753).
 ---@param other NavArea # The other NavArea to disconnect from.
 function NavArea:disconnect(other) end
 
@@ -245,22 +245,28 @@ function NavArea:getSizeY() end
 function NavArea:getTotalCost() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
---- Returns the elevation of this Nav Area at the given position.
+--- Returns all CNavAreas that are visible from this CNavArea.
 --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L566).
+---@return table # areas A sequential table containing all CNavAreas that are visible from this CNavArea.
+function NavArea:getVisibleAreas() end
+
+--- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
+--- Returns the elevation of this Nav Area at the given position.
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L577).
 ---@param pos Vector # The position to get the elevation from, the z value from this position is ignored and only the X and Y values are used to this task.
 ---@return number # Elevation
 function NavArea:getZ(pos) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns true if the given CNavArea has this attribute flag set.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L574).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L585).
 ---@param attributes number # Attribute mask to check for, see NAV_MESH enums
 ---@return boolean # True if the CNavArea matches the given mask. False otherwise.
 function NavArea:hasAttributes(attributes) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether the nav area is blocked or not, i.e. whether it can be walked through or not.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L583).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L594).
 ---@param teamID number? # The team ID to test, -2 = any team. Only 2 actual teams are available, 0 and 1. (Default -2)
 ---@param ignoreNavBlockers boolean? # Whether to ignore func_nav_blocker entities. (Default false)
 ---@return boolean # Whether the area is blocked or not
@@ -268,13 +274,13 @@ function NavArea:isBlocked(teamID, ignoreNavBlockers) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether this node is in the Closed List.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L595).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L606).
 ---@return boolean # Whether this node is in the Closed List.
 function NavArea:isClosed() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether this CNavArea can completely (i.e. all corners of this area can see all corners of the given area) see the given CNavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L602).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L613).
 ---@param area NavArea # The area to test visibility with.
 ---@return boolean # Whether this CNavArea can see the given CNavArea.
 function NavArea:isCompletelyVisible(area) end
@@ -326,7 +332,7 @@ function NavArea:isOpenListEmpty() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns if this position overlaps the NavArea within the given tolerance.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L610).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L621).
 ---@param pos Vector # The position to test.
 ---@param tolerance number? # The tolerance of the overlapping, set to 0 for no tolerance. (Default 0)
 ---@return number # Whether the given position overlaps the NavArea or not.
@@ -334,14 +340,14 @@ function NavArea:isOverlapping(pos, tolerance) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns true if this CNavArea is overlapping the given CNavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L621).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L632).
 ---@param area NavArea # The area to test.
 ---@return boolean # True if the given CNavArea overlaps this CNavArea at any point.
 function NavArea:isOverlappingArea(area) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether this CNavArea can see given position.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L629).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L640).
 ---@param pos Vector # The position to test.
 ---@param ignoreEnt Entity? # If set, the given entity will be ignored when doing LOS tests (Default NULL)
 ---@return boolean # Whether the given position is visible from this area
@@ -349,14 +355,14 @@ function NavArea:isPartiallyVisible(pos, ignoreEnt) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether this CNavArea can potentially see the given CNavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L638).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L649).
 ---@param area NavArea # The area to test.
 ---@return boolean # Whether the given area is visible from this area
 function NavArea:isPotentiallyVisible(area) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns if we're shaped like a square.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L646).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L657).
 ---@return boolean # If we're a square or not.
 function NavArea:isRoughlySquare() end
 
@@ -374,7 +380,7 @@ function NavArea:isValid() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Returns whether we can be seen from the given position.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L653).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L664).
 ---@param pos Vector # The position to check.
 ---@return boolean # Whether we can be seen or not.
 ---@return Vector # If we can be seen, this is returned with either the center or one of the corners of the Nav Area.
@@ -382,49 +388,49 @@ function NavArea:isVisible(pos) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Drops a corner or all corners of a CNavArea to the ground below it.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L663).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L674).
 ---@param corner number # The corner(s) to drop, uses NAV_CORNER enums
 function NavArea:placeOnGround(corner) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Removes a CNavArea from the Open List with the lowest cost to traverse to from the starting node, and returns it.
 --- Requires the `navarea.openlist` permission.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L670).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L681).
 ---@return NavArea # The CNavArea from the Open List with the lowest cost to traverse to from the starting node.
 function NavArea:popOpenList() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Removes the given NavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L679).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L690).
 function NavArea:remove() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Removes the given NavArea from the Closed List.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L687).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L698).
 function NavArea:removeFromClosedList() end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the attributes for given CNavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L692).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L703).
 ---@param attributes number # The attribute bitflag. See NAV_MESH enums
 function NavArea:setAttributes(attributes) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the position of a corner of a nav area.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L699).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L710).
 ---@param corner number # The corner to set, uses NAV_CORNER enums
 ---@param pos Vector # The new position to set.
 function NavArea:setCorner(corner, pos) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the cost from starting area this area when pathfinding.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L707).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L718).
 ---@param cost number # The cost so far
 function NavArea:setCostSoFar(cost) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the new parent of this CNavArea.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L714).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L725).
 ---@param parent NavArea # The new parent to set
 ---@param how number # How we get from parent to us using NAV_TRAVERSE_TYPE
 function NavArea:setParent(parent, how) end
@@ -432,18 +438,18 @@ function NavArea:setParent(parent, how) end
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the Place of the nav area.
 --- There is a limit of 256 Places per nav file.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L722).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L733).
 ---@param place string? # Place to set. Leave as nil to remove place from NavArea
 ---@return boolean # True if operation succeeded, false otherwise.
 function NavArea:setPlace(place) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Sets the total cost when passing from starting area to the goal area through this node.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L730).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L741).
 ---@param cost number # The total cost of the path to set. (>= 0)
 function NavArea:setTotalCost(cost) end
 
 --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
 --- Moves this open list to appropriate position based on its CNavArea:getTotalCost compared to the total cost of other areas in the open list.
---- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L737).
+--- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/navmesh.lua#L748).
 function NavArea:updateOnOpenList() end
